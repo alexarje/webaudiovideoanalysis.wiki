@@ -1,8 +1,4 @@
-# Performance notes
-
-## Where the time goes
-
-### Videogram
+## Videogram
 
 The slow parts are:
 
@@ -16,7 +12,7 @@ The implementation keeps this manageable by:
 - limiting the number of sampled columns (duration-based target with caps)
 - using `fastSeek()` when available
 
-### Spectrogram
+## Spectrogram
 
 For typical file sizes, the cost is dominated by:
 
