@@ -1,5 +1,3 @@
-# Spectrogram
-
 The app supports two spectrogram pipelines:
 
 1. **Decoded-audio STFT** (fast + consistent for typical file sizes)
