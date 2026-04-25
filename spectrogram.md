@@ -42,7 +42,7 @@ Browsers typically enforce a hard limit: `decodeAudioData` cannot accept an inpu
    - `<video>` → `MediaElementAudioSourceNode` → `AnalyserNode` → destination
 2. Seek across time to build \(N\) columns.
 3. At each time sample:
-   - briefly play (muted) to ensure analyser data updates
+   - briefly play (with `volume=0`, not `muted`) to ensure analyser data updates (some browsers may treat muted media as silence upstream of the analyser)
    - call `analyser.getFloatFrequencyData()` to get dB values for frequency bins
    - map bins to rows (log-ish mapping) and color-map into the output column
 4. Scale the sampled image to fill the full canvas width.
@@ -52,6 +52,7 @@ Browsers typically enforce a hard limit: `decodeAudioData` cannot accept an inpu
 - **Not a true STFT**: the analyser windowing and timing is managed internally by the browser.
 - **Seek-dependent**: accuracy depends on how the browser seeks/decodes at each time sample.
 - **May be slower** than decoded STFT for small files, but it avoids the 2GB decode limitation.
+- **Browser quirks**: depending on the browser/container, you may need a longer “settle” time after seeking before the analyser returns meaningful values; if all bins sit at `minDecibels`, retrying after a longer delay can help.
 
 ## Frequency-axis mapping
 

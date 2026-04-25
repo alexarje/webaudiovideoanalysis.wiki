@@ -32,7 +32,7 @@ The app speeds this up by:
 For very large files, the analyser fallback avoids decoding the full file but may still be limited by:
 
 - seek performance
-- media pipeline update time after each seek
+- media pipeline update time after each seek (often requires a short settle delay before analyser data becomes non-trivial)
 
 ## Practical tuning knobs (current code)
 
@@ -47,7 +47,7 @@ In `src/app.js`:
   - `cols` cap (lower = faster)
 - **Spectrogram (analyser fallback)**
   - `cols` cap (lower = faster)
-  - `settleMs` after each seek (lower = faster; too low = stale analyser data)
+  - `settleMs` after each seek (lower = faster; too low = stale analyser data / all bins at `minDecibels`)
 
 ## Further optimizations (ideas)
 
