@@ -1,7 +1,3 @@
-# Videogram (row-average over time)
-
-## Definition
-
 The videogram rendered by this app is a compact spatiotemporal visualization where:
 
 - The **x-axis** is time across the full video duration.
